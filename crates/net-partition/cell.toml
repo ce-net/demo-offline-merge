@@ -8,4 +8,4 @@ crate = "net-partition"
 ops = ["cut", "plug", "counts"]
 
 [limits]
-disk_bytes = "0"
+disk_bytes = "1M"

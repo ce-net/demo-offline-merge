@@ -11,4 +11,4 @@ rules = "field-level last-writer-wins by hybrid clock; delete beats edit; state 
 conformance = "db-conformance M1-M5"
 
 [limits]
-disk_bytes = "0"
+disk_bytes = "1M"

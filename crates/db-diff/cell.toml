@@ -9,4 +9,4 @@ also = "ts/src/diff.ts"
 depends_on = ["db.replica@1"]
 
 [limits]
-disk_bytes = "0"
+disk_bytes = "1M"

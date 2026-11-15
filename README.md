@@ -1,5 +1,7 @@
 # Edit offline, merge on reconnect
 
+[![ci](https://github.com/ce-net/demo-offline-merge/actions/workflows/ci.yml/badge.svg)](https://github.com/ce-net/demo-offline-merge/actions/workflows/ci.yml)
+
 A laptop and a phone (two local processes) share a parts list. Pull the virtual cable. Change the quantity of part 12
 on one and rename it on the other; delete part 7 on one and edit it on the other. Plug the cable back in. Both sides
 show the same list within a second, the output says how each conflict was resolved, and both state hashes match.
