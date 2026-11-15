@@ -1,12 +1,12 @@
 # Edit offline, merge on reconnect
 
-[![ci](https://github.com/ce-net/demo-offline-merge/actions/workflows/ci.yml/badge.svg)](https://github.com/ce-net/demo-offline-merge/actions/workflows/ci.yml)
+[![ci](https://github.com/ce-net/demo-demo-offline-merge/actions/workflows/ci.yml/badge.svg)](https://github.com/ce-net/demo-demo-offline-merge/actions/workflows/ci.yml)
 
 A laptop and a phone (two local processes) share a parts list. Pull the virtual cable. Change the quantity of part 12
 on one and rename it on the other; delete part 7 on one and edit it on the other. Plug the cable back in. Both sides
 show the same list within a second, the output says how each conflict was resolved, and both state hashes match.
 
-Try it in your browser (both replicas run in the page): https://ce-net.github.io/demo-offline-merge/
+Try it in your browser (both replicas run in the page): https://ce-net.github.io/demo-demo-offline-merge/
 
 ## Run it in under 5 minutes
 
@@ -15,7 +15,7 @@ Needs Rust (stable) and, for the TypeScript replica, Node 18+. Every dependency 
 and crates.io / npm.
 
 ```sh
-git clone https://github.com/ce-net/demo-offline-merge && cd demo-offline-merge
+git clone https://github.com/ce-net/demo-demo-offline-merge && cd demo-demo-offline-merge
 cargo run -- scenario partition-1                 # the story: two Rust replica processes and the cable
 cargo run -- scenario all                         # all five partitions
 (cd ts && npm ci && npm run build)                # the TypeScript replica
