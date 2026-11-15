@@ -1,7 +1,11 @@
 # net.partition: a test cell between two peers that forwards or drops whole sync messages (the virtual cable).
 [cell]
+owner = "leif"
 api = "net.partition"
 version = 1
 kind = "library"
 crate = "net-partition"
 ops = ["cut", "plug", "counts"]
+
+[limits]
+disk_bytes = "0"

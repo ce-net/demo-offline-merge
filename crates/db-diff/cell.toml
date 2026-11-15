@@ -1,8 +1,12 @@
 # db.diff: per key and field, which concurrent edit won and by which rule; each side's row diff after a merge.
 [cell]
+owner = "leif"
 api = "db.diff"
 version = 1
 kind = "library"
 crate = "db-diff"
 also = "ts/src/diff.ts"
-depends_on = ["db.replica", "ce-db-core"]
+depends_on = ["db.replica@1"]
+
+[limits]
+disk_bytes = "0"
