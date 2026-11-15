@@ -1,0 +1,12 @@
+[package]
+name = "db-replica"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "db.replica: a ce-db typed collection with an op log and a hybrid logical clock; field-level last-writer-wins, delete beats edit"
+publish = false
+
+[dependencies]
+ce-db-core = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }

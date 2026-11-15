@@ -1,0 +1,134 @@
+{
+ "recorded": "2026-11-15",
+ "combos": {
+  "rs+rs": [
+   {
+    "converge_ms": [
+     49
+    ],
+    "hash": "2891c5de7869e5f598e0d782899e872088e715056a86efd101c04d14696ecf83",
+    "id": "partition-1",
+    "pass": true
+   },
+   {
+    "converge_ms": [
+     111
+    ],
+    "hash": "68153f90ba85ed2ea7001862c0683375d770963261ab7d98cf226ac1a2f41ac1",
+    "id": "partition-2",
+    "pass": true
+   },
+   {
+    "converge_ms": [
+     38
+    ],
+    "hash": "5b92fef13c51bd6bde73e73c61d04a8a7fc7053dceb2f014d6600d574275b24f",
+    "id": "partition-3",
+    "pass": true
+   },
+   {
+    "converge_ms": [
+     51
+    ],
+    "hash": "bff13b80f1699d89e8d2cba97ce4fa6f0d0cf57598123b76df0edb66b8a0ea29",
+    "id": "partition-4",
+    "pass": true
+   },
+   {
+    "converge_ms": [
+     28,
+     19
+    ],
+    "hash": "71950bdf8db301d993a3f1bf55b0d752131a8453dc388303143521ca4a6bddab",
+    "id": "partition-5",
+    "pass": true
+   }
+  ],
+  "rs+ts": [
+   {
+    "converge_ms": [
+     267
+    ],
+    "hash": "2891c5de7869e5f598e0d782899e872088e715056a86efd101c04d14696ecf83",
+    "id": "partition-1",
+    "pass": true
+   },
+   {
+    "converge_ms": [
+     670
+    ],
+    "hash": "68153f90ba85ed2ea7001862c0683375d770963261ab7d98cf226ac1a2f41ac1",
+    "id": "partition-2",
+    "pass": true
+   },
+   {
+    "converge_ms": [
+     142
+    ],
+    "hash": "5b92fef13c51bd6bde73e73c61d04a8a7fc7053dceb2f014d6600d574275b24f",
+    "id": "partition-3",
+    "pass": true
+   },
+   {
+    "converge_ms": [
+     261
+    ],
+    "hash": "bff13b80f1699d89e8d2cba97ce4fa6f0d0cf57598123b76df0edb66b8a0ea29",
+    "id": "partition-4",
+    "pass": true
+   },
+   {
+    "converge_ms": [
+     32,
+     410
+    ],
+    "hash": "71950bdf8db301d993a3f1bf55b0d752131a8453dc388303143521ca4a6bddab",
+    "id": "partition-5",
+    "pass": true
+   }
+  ],
+  "ts+ts": [
+   {
+    "converge_ms": [
+     71
+    ],
+    "hash": "2891c5de7869e5f598e0d782899e872088e715056a86efd101c04d14696ecf83",
+    "id": "partition-1",
+    "pass": true
+   },
+   {
+    "converge_ms": [
+     41
+    ],
+    "hash": "68153f90ba85ed2ea7001862c0683375d770963261ab7d98cf226ac1a2f41ac1",
+    "id": "partition-2",
+    "pass": true
+   },
+   {
+    "converge_ms": [
+     391
+    ],
+    "hash": "5b92fef13c51bd6bde73e73c61d04a8a7fc7053dceb2f014d6600d574275b24f",
+    "id": "partition-3",
+    "pass": true
+   },
+   {
+    "converge_ms": [
+     76
+    ],
+    "hash": "bff13b80f1699d89e8d2cba97ce4fa6f0d0cf57598123b76df0edb66b8a0ea29",
+    "id": "partition-4",
+    "pass": true
+   },
+   {
+    "converge_ms": [
+     294,
+     60
+    ],
+    "hash": "71950bdf8db301d993a3f1bf55b0d752131a8453dc388303143521ca4a6bddab",
+    "id": "partition-5",
+    "pass": true
+   }
+  ]
+ }
+}

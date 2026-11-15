@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Edit offline, merge on reconnect</title>
+<meta name="description" content="A laptop and a phone share a parts list. Pull the cable, edit both, plug it back in: both sides show the same list, and the page shows how every conflict was resolved.">
+<meta property="og:title" content="Edit offline, merge on reconnect"><meta property="og:type" content="website">
+<meta property="og:description" content="Field-level last-writer-wins with a hybrid clock, delete beats edit, and the same state hash on both sides.">
+<meta name="theme-color" content="#070807">
+<link rel="icon" href="https://design.ce-net.com/v1/logo/ce-net-favicon-dark.svg" type="image/svg+xml">
+<script>try{if(localStorage.getItem("ce-theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="components.css">
+<style>
+body{background:var(--ground);color:var(--ink);margin:0;font:400 var(--t-md)/1.5 var(--sans)}
+.wrap{max-width:var(--max);margin:0 auto;padding:var(--s-5) var(--m) var(--s-8)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:var(--s-3);margin-bottom:var(--s-6)}
+.brand{font:400 13px var(--disp);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);text-decoration:none}
+.tog,.b{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-sm);color:var(--ink-2);font:500 10.5px var(--mono);
+  letter-spacing:.08em;text-transform:uppercase;padding:8px 12px;cursor:pointer;min-height:36px}
+.tog:hover,.b:hover{color:var(--ink);border-color:var(--line-2)}
+.b.amber{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.b.amber:hover{background:var(--acc-hi);color:var(--acc-ink)}
+.b:disabled{opacity:.45;cursor:default}
+.lede{max-width:46em;color:var(--ink-2);margin:var(--s-2) 0 var(--s-5)}
+.bar{display:flex;flex-wrap:wrap;gap:var(--s-2);align-items:center;margin-bottom:var(--s-4)}
+.bar .sp{flex:1}
+.duo{display:grid;grid-template-columns:1fr 132px 1fr;gap:var(--s-2);align-items:stretch}
+.dev{padding:var(--s-3) var(--s-3) var(--s-2);min-width:0}
+.dev header{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s-2);margin-bottom:var(--s-2)}
+.dev header .label{font-size:10px}
+.hash{font:400 10.5px var(--mono);color:var(--ink-3)}
+.hash.eq{color:var(--live)}
+table{width:100%;border-collapse:collapse;font:400 12px var(--mono);font-variant-numeric:tabular-nums}
+th{font:500 9.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);text-align:left;padding:4px 4px;border-bottom:1px solid var(--line)}
+td{padding:2px 4px;border-bottom:1px solid var(--line);color:var(--ink)}
+td.k{color:var(--ink-3);width:3.2em}
+td.q{width:4.6em}td.bn{width:3.8em}
+td input{width:100%;box-sizing:border-box;background:transparent;border:1px solid transparent;color:inherit;font:inherit;padding:4px 3px;border-radius:var(--r-sm)}
+td input:hover{border-color:var(--line)}
+td input:focus{border-color:var(--acc);outline:none;background:var(--well)}
+td.x{width:28px;text-align:right}
+td.x button{background:none;border:0;color:var(--ink-3);cursor:pointer;font:400 14px var(--mono);padding:4px 6px;min-height:28px}
+td.x button:hover{color:var(--bad)}
+tr.flash td{background:var(--acc-soft)}
+tr.ghost td{color:var(--ink-3);text-decoration:line-through}
+.err{font:400 11px var(--mono);color:var(--bad);min-height:1.5em;margin-top:4px}
+.add{display:flex;gap:4px;margin-top:6px}
+.add input{flex:1;min-width:0;background:var(--well);border:1px solid var(--line);border-radius:var(--r-sm);color:var(--ink);font:400 12px var(--mono);padding:6px}
+.cable{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s-2);padding:var(--s-3) var(--s-2);text-align:center}
+.wire{width:100%;height:2px;background:var(--live);position:relative}
+.wire.cut{background:repeating-linear-gradient(90deg,var(--bad) 0 6px,transparent 6px 12px)}
+.cable .st{font:500 10px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.cable .st.live{color:var(--live)}.cable .st.cut{color:var(--bad)}
+.cable small{font:400 10px var(--mono);color:var(--ink-3)}
+.stats{margin:var(--s-2) 0}
+.res{padding:var(--s-3)}
+.res ol{list-style:none;margin:0;padding:0}
+.res li{display:grid;grid-template-columns:5.5em 4em 1fr;gap:var(--s-2);padding:6px 0;border-bottom:1px solid var(--line);font:400 12px var(--mono)}
+.res li .rule{color:var(--ink-2);grid-column:3}
+.res li b{color:var(--acc);font-weight:500}
+.res li s{color:var(--ink-3)}
+.res .none{color:var(--ink-3);font:400 12px var(--mono)}
+h2{font:500 var(--t-2xs) var(--mono);letter-spacing:var(--track-crumb);text-transform:uppercase;color:var(--ink-2);margin:var(--s-6) 0 var(--s-3)}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-2)}
+.rules .glass{padding:var(--s-3)}
+.rules p{margin:var(--s-1) 0 0;color:var(--ink-2)}
+.proof{padding:var(--s-3);overflow-x:auto}
+.proof table td{white-space:nowrap}
+.proof td.ok{color:var(--live)}
+.proof td.t{white-space:normal;font-family:var(--sans);color:var(--ink-2)}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:var(--s-3);overflow-x:auto;font:400 12px/1.55 var(--mono);color:var(--ink-2)}
+.foot{margin-top:var(--s-7);font:400 11px var(--mono);color:var(--ink-3);display:flex;flex-wrap:wrap;gap:var(--s-4)}
+.foot a{color:var(--ink-2)}
+@media (max-width:820px){.duo{grid-template-columns:1fr}.cable{flex-direction:row;flex-wrap:wrap}.wire{width:60px}.rules{grid-template-columns:1fr}}
+@media (max-width:600px){.wrap{padding:var(--s-4) 16px var(--s-7)}.res li{grid-template-columns:4.5em 3.5em 1fr}.stats{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><a class="brand" href="https://ce-net.github.io/demos/">ce-net</a>
+  <button class="tog" id="theme" type="button" aria-label="Switch light or dark">Light</button></header>
+
+<div class="crumb">Demos / <b>Offline merge</b> / In your browser</div>
+<h1 class="display">Edit offline. Merge on reconnect.</h1>
+<p class="lede">A laptop and a phone share a parts list. Pull the virtual cable, change both sides, plug it back in. Both
+sides show the same list, the page shows how each conflict was decided, and both state hashes match. Both replicas
+run here in your browser; the recorded runs below use two separate processes, in Rust and in TypeScript.</p>
+
+<div class="bar">
+  <button class="b amber" id="cablebtn" type="button">Pull the cable</button>
+  <button class="b" id="story" type="button">Play the story</button>
+  <button class="b" id="reset" type="button">Reset</button>
+  <span class="sp"></span>
+</div>
+
+<div class="duo">
+  <section class="glass dev" id="laptop" aria-label="Laptop replica"></section>
+  <div class="glass cable" aria-live="polite"><div class="wire" id="wire"></div><div class="st live" id="cst">Connected</div><small id="cinfo">syncing every 100 ms</small></div>
+  <section class="glass dev" id="phone" aria-label="Phone replica"></section>
+</div>
+
+<div class="stats">
+  <div class="glass ticks stat"><div class="label"><i class="g" id="eqdot"></i>State hashes</div><div class="num acc" id="eq">equal</div><div class="sub" id="eqsub"></div></div>
+  <div class="glass stat"><div class="label"><i></i>Last merge</div><div class="num" id="conv">-</div><div class="sub" id="convsub">plug the cable back in to see it</div></div>
+  <div class="glass stat"><div class="label"><i></i>Dropped while apart</div><div class="num" id="drop">0</div><div class="sub">sync messages the cable threw away</div></div>
+</div>
+
+<section class="glass res" aria-label="How each conflict was resolved"><div class="label"><i></i>How each conflict was resolved</div><ol id="res"><li class="none">Nothing to resolve yet. Pull the cable, edit the same part on both sides, plug it in.</li></ol></section>
+
+<h2>The rules</h2>
+<div class="rules">
+  <div class="glass"><div class="label"><i></i>Field by field</div><p>Each field of a part is decided on its own. A quantity changed on the laptop and a name changed on the phone are both kept.</p></div>
+  <div class="glass"><div class="label"><i></i>Later hybrid clock wins</div><p>When both sides wrote the same field, the write with the higher hybrid logical clock wins: wall time, then a counter, then the device name. A slow clock cannot make an edit lose to the write it has already seen.</p></div>
+  <div class="glass"><div class="label"><i></i>Delete beats edit</div><p>A part deleted on one side stays deleted, whatever was edited on the other side and whenever. Edits it overrode are listed, not silently lost.</p></div>
+</div>
+
+<h2>Recorded: five partitions, two processes, two languages</h2>
+<section class="glass proof"><table id="proof"><thead><tr><th>Scenario</th><th>What happens</th><th>Golden state hash</th><th>Rust + Rust</th><th>Rust + TS</th><th>TS + TS</th></tr></thead><tbody></tbody></table></section>
+
+<h2>Run it yourself</h2>
+<pre>git clone https://github.com/ce-net/demo-offline-merge && cd demo-offline-merge
+cargo run -- scenario partition-1                 # two replica processes and the cable
+(cd ts && npm ci && npm run build)
+cargo run -- scenario all --phone ts              # the phone is the TypeScript replica</pre>
+
+<footer class="foot"><a href="https://github.com/ce-net/demo-offline-merge">Source (Apache-2.0)</a><a href="https://github.com/ce-net/db-conformance">Conformance scenarios M1-M5</a><a href="https://ce-net.github.io/demos/">All demos</a></footer>
+</div>
+<script type="module" src="app.js"></script>
+</body></html>

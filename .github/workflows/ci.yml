@@ -1,0 +1,46 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  # the db-conformance commit whose golden/merge files scenarios/ must equal
+  CONFORMANCE_REV: dc8845b5043b8802452620963b2e8c1cd456ad8c
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: unit tests (replica rules, hybrid clock, typed refusals, the cable)
+        run: cargo test --workspace
+      - name: the TypeScript replica
+        run: cd ts && npm ci && npm run build
+      - name: scenarios/ equal db-conformance golden/merge (M1-M5)
+        run: |
+          git clone -q https://github.com/ce-net/db-conformance "$RUNNER_TEMP/conf"
+          git -C "$RUNNER_TEMP/conf" checkout -q "$CONFORMANCE_REV"
+          diff -r scenarios "$RUNNER_TEMP/conf/golden/merge"
+      - name: the Part schema entry is the same in Rust and TypeScript
+        run: cargo run -q -- schema > "$RUNNER_TEMP/schema.json" && cd ts && node dist/src/check.js ../scenarios --schema "$RUNNER_TEMP/schema.json" --logs ../proof
+      - name: two Rust processes, every scenario equals the golden hash and the committed op logs
+        run: |
+          cargo run -q -- scenario all --out "$RUNNER_TEMP/rs-rs"
+          for d in proof/partition-*; do diff -r "$d" "$RUNNER_TEMP/rs-rs/$(basename "$d")"; done
+      - name: Rust laptop, TypeScript phone
+        run: |
+          cargo run -q -- scenario all --phone ts --out "$RUNNER_TEMP/rs-ts"
+          for d in proof/partition-*; do diff -r "$d" "$RUNNER_TEMP/rs-ts/$(basename "$d")"; done
+      - name: two TypeScript processes
+        run: |
+          cargo run -q -- scenario all --laptop ts --phone ts --out "$RUNNER_TEMP/ts-ts"
+          for d in proof/partition-*; do diff -r "$d" "$RUNNER_TEMP/ts-ts/$(basename "$d")"; done
+      - name: the page bundle (docs/app.js) is current
+        run: cd ts && npm run page && git diff --exit-code ../docs/app.js

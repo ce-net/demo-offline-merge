@@ -1,0 +1,17 @@
+{"by":"laptop","fields":{"bin":"A1","name":"M3 socket screw","qty":200},"hlc":{"c":0,"n":"laptop","w":1000},"key":"p1","kind":"set","seq":1}
+{"by":"laptop","fields":{"bin":"A1","name":"M3 hex nut","qty":340},"hlc":{"c":1,"n":"laptop","w":1000},"key":"p2","kind":"set","seq":2}
+{"by":"laptop","fields":{"bin":"A2","name":"M4 washer","qty":150},"hlc":{"c":2,"n":"laptop","w":1000},"key":"p3","kind":"set","seq":3}
+{"by":"laptop","fields":{"bin":"B1","name":"608 bearing","qty":24},"hlc":{"c":3,"n":"laptop","w":1000},"key":"p4","kind":"set","seq":4}
+{"by":"laptop","fields":{"bin":"B2","name":"GT2 belt, 1 m","qty":6},"hlc":{"c":4,"n":"laptop","w":1000},"key":"p5","kind":"set","seq":5}
+{"by":"laptop","fields":{"bin":"B2","name":"20T pulley","qty":12},"hlc":{"c":5,"n":"laptop","w":1000},"key":"p6","kind":"set","seq":6}
+{"by":"laptop","fields":{"bin":"C1","name":"NEMA 17 motor","qty":4},"hlc":{"c":6,"n":"laptop","w":1000},"key":"p7","kind":"set","seq":7}
+{"by":"laptop","fields":{"bin":"C2","name":"Limit switch","qty":10},"hlc":{"c":7,"n":"laptop","w":1000},"key":"p8","kind":"set","seq":8}
+{"by":"laptop","fields":{"bin":"D1","name":"2020 extrusion, 500 mm","qty":8},"hlc":{"c":8,"n":"laptop","w":1000},"key":"p9","kind":"set","seq":9}
+{"by":"laptop","fields":{"bin":"A3","name":"T-nut M5","qty":120},"hlc":{"c":9,"n":"laptop","w":1000},"key":"p10","kind":"set","seq":10}
+{"by":"laptop","fields":{"bin":"D2","name":"Shaft, 8 mm","qty":5},"hlc":{"c":10,"n":"laptop","w":1000},"key":"p11","kind":"set","seq":11}
+{"by":"laptop","fields":{"bin":"A4","name":"M6 bolt","qty":60},"hlc":{"c":11,"n":"laptop","w":1000},"key":"p12","kind":"set","seq":12}
+{"by":"phone","fields":{"bin":"E1","name":"Cable chain, 1 m","qty":1},"hlc":{"c":0,"n":"phone","w":30010},"key":"p14","kind":"set","seq":1}
+{"by":"laptop","fields":{"bin":"B3","name":"Belt tensioner","qty":2},"hlc":{"c":0,"n":"laptop","w":30000},"key":"p13","kind":"set","seq":13}
+{"by":"phone","fields":{"qty":3},"hlc":{"c":0,"n":"phone","w":31000},"key":"p13","kind":"set","seq":2}
+{"by":"phone","fields":{"name":"Cable chain, 1.5 m"},"hlc":{"c":0,"n":"phone","w":31020},"key":"p14","kind":"set","seq":3}
+{"by":"laptop","hlc":{"c":0,"n":"laptop","w":31010},"key":"p14","kind":"delete","seq":14}

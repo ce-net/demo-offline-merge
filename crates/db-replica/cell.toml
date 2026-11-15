@@ -1,0 +1,10 @@
+# db.replica: one copy of a ce-db typed collection that keeps working offline (op log + hybrid logical clock).
+[cell]
+api = "db.replica"
+version = 1
+kind = "library"
+crate = "db-replica"
+also = "ts/src/replica.ts"
+depends_on = ["ce-db-core"]
+rules = "field-level last-writer-wins by hybrid clock; delete beats edit; state = f(set of ops)"
+conformance = "db-conformance M1-M5"

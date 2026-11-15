@@ -1,0 +1,31 @@
+[package]
+name = "offline-merge"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Edit offline, merge on reconnect: two replica processes, a virtual cable, five scripted partitions"
+publish = false
+
+[[bin]]
+name = "offline-merge"
+path = "src/main.rs"
+
+[dependencies]
+db-replica = { path = "crates/db-replica" }
+db-diff = { path = "crates/db-diff" }
+net-partition = { path = "crates/net-partition" }
+serde_json = { workspace = true }
+ce-db-core = { workspace = true }
+
+[workspace]
+resolver = "2"
+members = ["crates/db-replica", "crates/db-diff", "crates/net-partition"]
+
+[workspace.dependencies]
+# public: https://github.com/ce-net/ce-db-rs (only ce-db-core, the typed record layer; no store connection)
+ce-db-core = { git = "https://github.com/ce-net/ce-db-rs", rev = "0214550eb551a4df0a035a664b5eb668145b625a" }
+serde_json = "1"
+sha2 = "0.10"
+
+[profile.release]
+debug = false

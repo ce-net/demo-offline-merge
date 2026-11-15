@@ -1,0 +1,9 @@
+[package]
+name = "net-partition"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "net.partition: a test cell between two peers that forwards or drops whole sync messages (the virtual cable)"
+publish = false
+
+[dependencies]

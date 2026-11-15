@@ -1,0 +1,105 @@
+partition-1  The story: quantity against rename on part 12, delete against edit on part 7
+  laptop: rust replica process, pid 3059109   phone: rust replica process, pid 3059113   cable: 127.0.0.1:40691
+    1000 laptop seeded 12 parts
+  ---- cable pulled out
+    2000 laptop set p12 qty=40                             hlc 2000.0.laptop
+    2003 phone  set p12 name="M6 bolt, zinc plated"        hlc 2003.0.phone
+    2010 laptop delete p7                                  hlc 2010.0.laptop
+    2020 phone  set p7 qty=9                               hlc 2020.0.phone
+  ---- cable plugged in: both sides equal after 49 ms (20 sync messages dropped while apart)
+       p12  name  phone "M6 bolt, zinc plated" wins  (only one side wrote this field: both edits kept)
+       p12  qty   laptop 40 wins  (only one side wrote this field: both edits kept)
+       p7   row   laptop deleted wins over phone qty=9  (delete beats edit)
+       laptop took: p12 name="M6 bolt, zinc plated"
+       phone took: p12 qty=40, p7 removed
+  laptop 2891c5de7869e5f598e0d782899e872088e715056a86efd101c04d14696ecf83
+  phone  2891c5de7869e5f598e0d782899e872088e715056a86efd101c04d14696ecf83   equal
+  golden 2891c5de7869e5f598e0d782899e872088e715056a86efd101c04d14696ecf83 (db-conformance M1)  PASS
+  converged after plug-in: 49 ms
+
+partition-2  The same field on both sides: the later hybrid clock wins, field by field
+  laptop: rust replica process, pid 3059379   phone: rust replica process, pid 3059392   cable: 127.0.0.1:34149
+    1000 laptop seeded 12 parts
+  ---- cable pulled out
+    3000 laptop set p3 qty=140                             hlc 3000.0.laptop
+    3100 phone  set p4 qty=20                              hlc 3100.0.phone
+    3200 laptop set p4 qty=22                              hlc 3200.0.laptop
+    3400 phone  set p3 qty=90                              hlc 3400.0.phone
+    3500 laptop set p3 bin="A9"                            hlc 3500.0.laptop
+  ---- cable plugged in: both sides equal after 111 ms (21 sync messages dropped while apart)
+       p3   bin   laptop "A9" wins  (only one side wrote this field: both edits kept)
+       p3   qty   phone 90 wins over laptop 140  (later hybrid clock)
+       p4   qty   laptop 22 wins over phone 20  (later hybrid clock)
+       laptop took: p3 qty=90
+       phone took: p3 bin="A9", p4 qty=22
+  laptop 68153f90ba85ed2ea7001862c0683375d770963261ab7d98cf226ac1a2f41ac1
+  phone  68153f90ba85ed2ea7001862c0683375d770963261ab7d98cf226ac1a2f41ac1   equal
+  golden 68153f90ba85ed2ea7001862c0683375d770963261ab7d98cf226ac1a2f41ac1 (db-conformance M2)  PASS
+  converged after plug-in: 111 ms
+
+partition-3  A phone whose clock is two seconds slow: the hybrid clock keeps cause before effect
+  laptop: rust replica process, pid 3060271   phone: rust replica process, pid 3060274   cable: 127.0.0.1:36029
+    1000 laptop seeded 12 parts
+    8000 phone  clock reads 8000 (two seconds behind the laptop)
+   10000 laptop set p5 qty=7                               hlc 10000.0.laptop
+  ---- cable pulled out
+    8100 phone  set p5 qty=5                               hlc 10000.2.phone
+    8150 phone  set p6 qty=11                              hlc 10000.3.phone
+   10000 laptop set p6 qty=13                              hlc 10000.1.laptop
+  ---- cable plugged in: both sides equal after 38 ms (20 sync messages dropped while apart)
+       p6   qty   phone 11 wins over laptop 13  (same millisecond, higher counter)
+       laptop took: p5 qty=5, p6 qty=11
+  laptop 5b92fef13c51bd6bde73e73c61d04a8a7fc7053dceb2f014d6600d574275b24f
+  phone  5b92fef13c51bd6bde73e73c61d04a8a7fc7053dceb2f014d6600d574275b24f   equal
+  golden 5b92fef13c51bd6bde73e73c61d04a8a7fc7053dceb2f014d6600d574275b24f (db-conformance M3)  PASS
+  converged after plug-in: 38 ms
+
+partition-4  Same instant on both sides, both delete, delete against two edits
+  laptop: rust replica process, pid 3061317   phone: rust replica process, pid 3061330   cable: 127.0.0.1:41501
+    1000 laptop seeded 12 parts
+  ---- cable pulled out
+   20000 laptop set p8 name="Limit switch, roller"         hlc 20000.0.laptop
+   20000 phone  set p8 name="Limit switch, NC"             hlc 20000.0.phone
+   20010 laptop delete p9                                  hlc 20010.0.laptop
+   20020 phone  delete p9                                  hlc 20020.0.phone
+   20030 laptop delete p10                                 hlc 20030.0.laptop
+   20040 phone  set p10 qty=100                            hlc 20040.0.phone
+   20050 phone  set p10 bin="A5"                           hlc 20050.0.phone
+  ---- cable plugged in: both sides equal after 51 ms (20 sync messages dropped while apart)
+       p10  row   laptop deleted wins over phone qty=100, phone bin="A5"  (delete beats edit)
+       p8   name  phone "Limit switch, NC" wins over laptop "Limit switch, roller"  (same clock reading, node name breaks the tie)
+       p9   row   laptop+phone deleted wins  (both deleted it)
+       laptop took: p8 name="Limit switch, NC"
+       phone took: p10 removed
+  laptop bff13b80f1699d89e8d2cba97ce4fa6f0d0cf57598123b76df0edb66b8a0ea29
+  phone  bff13b80f1699d89e8d2cba97ce4fa6f0d0cf57598123b76df0edb66b8a0ea29   equal
+  golden bff13b80f1699d89e8d2cba97ce4fa6f0d0cf57598123b76df0edb66b8a0ea29 (db-conformance M4)  PASS
+  converged after plug-in: 51 ms
+
+partition-5  Two partitions, new parts on each side, typed edits refused before they reach the log
+  laptop: rust replica process, pid 3061632   phone: rust replica process, pid 3061648   cable: 127.0.0.1:37721
+    1000 laptop seeded 12 parts
+  ---- cable pulled out
+   30000 laptop set p13 bin="B3" name="Belt tensioner" qty=2 hlc 30000.0.laptop
+   30010 phone  set p14 bin="E1" name="Cable chain, 1 m" qty=1 hlc 30010.0.phone
+   30020 phone  set p1 qty=-3                              refused: invalid qty: expected an integer in u32
+   30030 laptop set p2 name="M3 hex nut, nylon insert, stainless steel A2" refused: invalid name: 44 long, the limit is 40
+  ---- cable plugged in: both sides equal after 28 ms (19 sync messages dropped while apart)
+       laptop took: p14 added
+       phone took: p13 added
+  ---- cable pulled out
+   31000 phone  set p13 qty=3                              hlc 31000.0.phone
+   31010 laptop delete p14                                 hlc 31010.0.laptop
+   31020 phone  set p14 name="Cable chain, 1.5 m"          hlc 31020.0.phone
+  ---- cable plugged in: both sides equal after 19 ms (20 sync messages dropped while apart)
+       p14  row   laptop deleted wins over phone name="Cable chain, 1.5 m"  (delete beats edit)
+       laptop took: p13 qty=3
+       phone took: p14 removed
+   32000 phone  set p14 qty=2                              refused: not found: p14 was deleted
+   32010 laptop set p14 bin="E2"                           refused: not found: p14 was deleted
+  laptop 71950bdf8db301d993a3f1bf55b0d752131a8453dc388303143521ca4a6bddab
+  phone  71950bdf8db301d993a3f1bf55b0d752131a8453dc388303143521ca4a6bddab   equal
+  golden 71950bdf8db301d993a3f1bf55b0d752131a8453dc388303143521ca4a6bddab (db-conformance M5)  PASS
+  converged after plug-in: 28, 19 ms
+
+5 scenario(s), all PASS

@@ -1,0 +1,12 @@
+[package]
+name = "db-diff"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "db.diff: which concurrent edits conflicted, which one won and by which rule, and the row diff on each side"
+publish = false
+
+[dependencies]
+db-replica = { path = "../db-replica" }
+ce-db-core = { workspace = true }
+serde_json = { workspace = true }

@@ -1,0 +1,20 @@
+{
+  "name": "offline-merge-ts",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "description": "The TypeScript db.replica of demo-offline-merge: the same op log, hybrid clock and merge rules as the Rust one, byte for byte",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check": "tsc -p tsconfig.json && node dist/src/check.js ../scenarios",
+    "page": "tsc -p tsconfig.page.json && esbuild src/page.ts --bundle --format=esm --target=es2020 --outfile=../docs/app.js"
+  },
+  "dependencies": {
+    "@ce-net/db": "git+https://github.com/ce-net/ce-db-ts.git#096910e90a2d429ad823b7fcf3dcbcb3008de45f"
+  },
+  "devDependencies": {
+    "@types/node": "18.19.130",
+    "esbuild": "0.24.0",
+    "typescript": "5.6.3"
+  }
+}
