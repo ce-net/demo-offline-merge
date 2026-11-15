@@ -133,6 +133,11 @@ mod tests {
         l.clear();
         rb.read_line(&mut l).unwrap();
         assert_eq!(l, "three\n");
+        // the counter is bumped after the write the reader already saw
+        let t0 = std::time::Instant::now();
+        while cable.counts() != (2, 1) && t0.elapsed() < Duration::from_secs(2) {
+            thread::sleep(Duration::from_millis(2));
+        }
         assert_eq!(cable.counts(), (2, 1));
     }
 }
