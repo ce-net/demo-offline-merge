@@ -9,3 +9,16 @@ ops = ["cut", "plug", "counts"]
 
 [limits]
 disk_bytes = "1M"
+
+[stamp]
+id = "cell:net.partition"
+kind = "cell"
+path = "crates/net-partition/cell.toml"
+updated_at = 2026-11-15T18:29:41Z
+version = "0.1.0"
+access = "internal"
+canonical_of = []
+duplicate_of = ""
+owner = "foreman/leif"
+source_of_truth = "https://github.com/ce-net/demo-demo-offline-merge"
+stale_after = 180
